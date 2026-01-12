@@ -9,6 +9,8 @@
 #include "RgbLcdDriver.h"
 #include "BoardPins.h"
 #include "IOExtension.h"
+#include "wlan.h"
+
 
 static const char* TAG = "MAIN";
 
@@ -34,6 +36,10 @@ extern "C" void app_main()
 
     ESP_LOGI(TAG, "PSRAM heap free: %u bytes",
              heap_caps_get_free_size(MALLOC_CAP_SPIRAM));
+
+    wifi_init();
+    wifi_connect();
+
 
     // --- IO EXTENDER INIT ---
     ESP_LOGI(TAG, "Initializing IO-Expander...");
